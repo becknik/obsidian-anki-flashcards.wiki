@@ -60,8 +60,6 @@ Question (Front) :: Answer (Back)
 → Question (Front) :: Answer (Back)
 ```
 
-==toc==
-
 The Markdown list syntax prefixes for ordered and unordered lists of any kind are ignored in the resulting cards.
 
 As for the multi-line `#card` tag, the separator for this can be customized in the plugin settings. However, make sure to hold it distinct from the reverse inline one.
