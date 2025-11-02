@@ -4,33 +4,42 @@ The following types of cards are currently supported:
 
 ## Multi Line `#card`
 The `card` tag is used as a marker for the multi line card to start.
-The content to the left of the marker tag is treated as question and the following content until the next *two* empty lines, a `id` tag (e.g. `^1762085443791`) or `%%%%` are treated as the card content.
-The latter is comment in the Obsidian Markdown flavor and has been added to make sure that creating new cards with only one or no line in between headings also works flawlessly.
+
+The content to the left of the marker tag is treated as question and the following content is treated as answer, until one of the following sequences are detected:
+- *Two* empty lines
+- An Anki note ID reference tag (e.g. `^1762085443791`)
+- A new heading
+- `%%%%`
+The latter is a comment in the Obsidian Markdown flavor and has been added to make sure that creating new cards with only one or no line in between heading-less cards work.
 
 The `card` tag can be customized in the plugins settings.
 
 **Examples**:
 ```md
-# Question #card
-Answer
+# Question (Front) #card
+Answer (Back)
 
-# Flashcard Front #card
-Flashcard
+# Some Heading
 
-Heading-less Question #card
-When not changed in the plugin settings or frontmatter, this card's question is: "Flashcard Front > Heading-less Question" 
+## Question #card
+When not changed in the plugin settings or frontmatter, ancestor headings are added as context to cards.
+This card's front would be "Some Heading > Question" 
 
 # Newlines in cards #card
 
-Are also allowed
+Newlines in cards are generally allowed.
 
-The next heading serves as a delimiter
+The following things serve as delimiter in between cards:
+- A new heading
+- A Anki note ID tag
+- Two consecutive empty lines
+- %%%%
 
 # If there's a case #card
-Where you want to use Heading-less cards without two newlines, you can use `%%%%` as a delimiter
+Where you want to use Heading-less cards without two newlines in between, you can use `%%%%` as a delimiter
 %%%%
 There you go #card
-:)
+The delimiter is substituted with the note tag id during the card generation process
 ```
 
 ### Reverse `#card/reverse`
@@ -38,6 +47,36 @@ There you go #card
 The parsing semantic is exactly the same as on the non-reversed cards.
 Additionally to the normal Front => Back Anki cards, this card type also adds a Back => Front card to Anki.
 
-You can also use `#card-reverse` instead of the Obsidian [nested tag](https://help.obsidian.md/tags#Nested+tags) `card/reverse`.
+You can also use `#card-reverse` instead of the Obsidian [nested tag](https://help.obsidian.md/tags#Nested+tags) `#card/reverse`.
 
 ## Inline
+
+A shorthand syntax for generating tiny flashcards inline:
+
+```md
+Question (Front) :: Answer (Back)
+- Question (Front) :: Answer (Back)
+* Question (Front) :: Answer (Back)
+→ Question (Front) :: Answer (Back)
+```
+
+==toc==
+
+The Markdown list syntax prefixes for ordered and unordered lists of any kind are ignored in the resulting cards.
+
+As for the multi-line `#card` tag, the separator for this can be customized in the plugin settings. However, make sure to hold it distinct from the reverse inline one.
+
+> [!note]
+> The space around the separator are required for detection and used to reduce false-positives.
+
+### Reverse
+
+A distinct separator for the same semantic as `#card/reversed` has to normal multi-line cards, which also can be customized in the plugin settings.
+
+```md
+Question (Front) ::: Answer (Back)
+- Question (Front) ::: Answer (Back)
+* Question (Front) ::: Answer (Back)
+→ Question (Front) ::: Answer (Back)
+42. Question (Front) ::: Answer (Back)
+```
