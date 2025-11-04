@@ -155,3 +155,11 @@ cards-path-based: true # or of course in the global plugin settings
 %% { deck: ::test } %%
 Answer
 ```
+
+Full absolute paths - just like in the `cards-deck` frontmatter key - are also possible:
+
+```md
+# Question #card
+%% { deck: wiki::test } %%
+Answer
+```
