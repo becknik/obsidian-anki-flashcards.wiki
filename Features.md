@@ -1,14 +1,35 @@
 # Functional Features
 
 Features that I'd expect to work without further ado since Obsidian supports it by default.
+There exist some explorative test cases in the repo's `test/vaul`.
 
-## Images
+## Media
+
+```md
+# Black Hole #card
+
+![[blackhole_1600.jpg]]
+```
 
 ## MathJax / "LaTeX"
 
-## Code Highlighting
+```md
+# Basis Change #card
+$\exists T:(t_{ij}\in M_n(K)),$ let there be: $$v_j'=\sum^n_{i=1}t_{ij}v_i$$
+```
+
+## Code Syntax Highlighting
 
 ## GFM Alerts
+
+> [!note]
+> Take a look at the [marked plugin docs](https://github.com/bent10/marked-extensions/tree/main/packages/alert#usage) for supported alert types
+
+```md
+# This is a alert #card
+> ![TIP]
+> I'm a tip!
+```
 
 # Processing Settings
 
