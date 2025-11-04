@@ -40,6 +40,12 @@ Where you want to use Heading-less cards without two newlines in between, you ca
 %%%%
 There you go #card
 The delimiter is substituted with the note tag id during the card generation process
+
+# Further tags apart from the marker #card #so-cool
+Are also synced with Anki. They have to be placed at the end of the first line to be detected.
+
+Beware, that if the Anki note tags are changed, they will be overwritten by Obsidian when running the command the next time unless you add them to the `ankiTagsToPreserve` setting!
+The **leech** tag might be one of them  and is the default value of that setting.
 ```
 
 ### Reverse `#card/reverse`
@@ -58,6 +64,12 @@ Question (Front) :: Answer (Back)
 - Question (Front) :: Answer (Back)
 * Question (Front) :: Answer (Back)
 → Question (Front) :: Answer (Back)
+42. Question (Front) :: Answer (Back)
+
+# Headings :: Can also be used to generate inline flashcards
+- Their children :: will only inherit the part before the `::` as context, if setup
+
+Inline flashcards can of course also have :: tags that are included in #Anki
 ```
 
 The Markdown list syntax prefixes for ordered and unordered lists of any kind are ignored in the resulting cards.
@@ -70,11 +82,8 @@ As for the multi-line `#card` tag, the separator for this can be customized in t
 ### Reverse
 
 A distinct separator for the same semantic as `#card/reversed` has to normal multi-line cards, which also can be customized in the plugin settings.
+It can be used just like the normal inline separator, e.g.:
 
 ```md
-Question (Front) ::: Answer (Back)
-- Question (Front) ::: Answer (Back)
-* Question (Front) ::: Answer (Back)
-→ Question (Front) ::: Answer (Back)
-42. Question (Front) ::: Answer (Back)
+Question (Front) :: Answer (Back)
 ```
