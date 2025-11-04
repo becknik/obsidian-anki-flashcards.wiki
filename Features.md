@@ -1,3 +1,17 @@
+# Functional Features
+
+Features that I'd expect to work without further ado since Obsidian supports it by default.
+
+## Images
+
+## MathJax / "LaTeX"
+
+## Code Highlighting
+
+## GFM Alerts
+
+# Processing Settings
+
 Generally, there are three scopes for settings. Not all of the settings are valid in all of those scopes:
 
 1. Plugin settings
@@ -67,14 +81,14 @@ Question
 Answer
 ```
 
-# Default & Path-based Decks
+## Default & Path-based Decks
 
 The deck in which a flashcard is added or moved is (by default) determined by the vault path it is located in.
 The `/` or `\` in the folder paths are just substituted with `::`.
 
 However, if a not is located in the root of your vault, it get added to the "Default Deck" specified in the plugin settings (which defaults to "Default" lol).
 
-## Path-based Deck
+### Path-based Deck
 
 If turned off, the placement of the note is determined by the (default) deck (see next section).
 
@@ -91,7 +105,7 @@ Answer
 ```
 Would be placed in the Anki  deck `Default`.
 
-## Deck
+### (Default) Deck
 
 The Anki deck in which the cards of a Obsidian note are placed into.
 
@@ -162,4 +176,44 @@ Full absolute paths - just like in the `cards-deck` frontmatter key - are also p
 # Question #card
 %% { deck: wiki::test } %%
 Answer
+```
+
+## Tag Inclusion
+
+### Frontmatter Tags
+
+Include the tags from the frontmatter section into each card of the note
+
+**Scopes**: Global settings & note frontmatter
+
+### Heading Context Tags
+
+Combine the tags of ancestor heading with the other tags of the current card
+
+**Scopes**: Global settings, note frontmatter & heading context
+
+Might be convenient in cases like this:
+
+```md
+---
+cards-context: false
+cards-apply-context-tags: true
+tags:
+  - japanese
+  - vocab
+---
+
+# Unit 6
+
+## Nouns #nouns
+- textbook :: {教科書|きょうかしょ}
+
+### Everyday Live
+- convenience store :: コンビに
+```
+
+```
+textbook #japanese #vocab #nouns
+---
+<ruby>教科書<rt></rt>きょうかしょ</ruby>
 ```
