@@ -45,4 +45,6 @@ The granularity of the [card detection](https://github.com/becknik/obsidian-anki
 The `anki-card.css` file in your plugin folder can be used to include any CSS styles into the Anki card models. To sync the models, just run the `Update Anki note models` command in the command palette.
 It would be really nice to have a list of cool Anki flashcard style recipes in here! :)
 
-The templates used for the Anki notes can be found in the `constants.ts` file. 
+The templates used for the Anki notes can be found in the `constants.ts` file.
+
+The udpate model command also adds the scripts from the `scirpts/` folder into the Anki card HTML. Such a script is currently used to display the Anki tags in a fun way.
