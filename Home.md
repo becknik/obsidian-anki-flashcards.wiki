@@ -38,7 +38,7 @@ If you feel adventurous, you could have a look at the debugging messages in Obsi
 
 # Features
 
-The granularity of the [card detection](https://github.com/becknik/obsidian-anki-flashcards/wiki/Parsing) allow for multiple cards per note, which again allows really granular processing options for them. They are documented in the [Feature section](https://github.com/becknik/obsidian-anki-flashcards/wiki/Parsing) of this wiki.
+The granularity of the [card detection](https://github.com/becknik/obsidian-anki-flashcards/wiki/Parsing) allow for multiple cards per note, which again allows really granular processing options for them. They are documented in the [Feature section](https://github.com/becknik/obsidian-anki-flashcards/wiki/Features) of this wiki.
 
 # Customization
 
