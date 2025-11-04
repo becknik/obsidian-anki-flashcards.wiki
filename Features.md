@@ -1,1 +1,157 @@
-TODO
+Generally, there are three scopes for settings. Not all of the settings are valid in all of those scopes:
+
+1. Plugin settings
+2. Note frontmatter
+3. Heading context
+
+Frontmatter-scoped settings can be added to the note's frontmatter section to take effect for it.
+
+The heading-scoped settings can be added right below a heading, are written in the same `yaml` syntax as the Obsidian frontmatters and must be inside a Obsidian comment block.
+You can inspect this syntax by switching Obsidian to the "Source mode" in the status bar.
+
+A valid heading context in an Obsidian comment block might e.g. be:
+
+```md
+# Heading #card
+%%
+deck: My::Custom::Deck
+%%
+```
+
+It is also possible to write the keys inline with the yaml object syntax so that those blocks don't take up too much space:
+
+```md
+# Heading #card
+%% { deck: My::Custom::Deck, context: false } %%
+```
+
+## Include Heading Context
+
+Include the ancestor headings as prefix to the Question in the note's front
+
+**Scopes**: Plugin settings & note frontmatter
+
+The outcome of generating a flashcard from the following note and this setting enabled in the setting (which is the default):
+
+```md
+# Context 1
+
+## Context 2
+
+### Question #card
+Answer
+```
+```
+Context 1 > Context 2 > Question
+---
+Answer
+```
+
+If you perhaps don't like this for a certain note type (e.g. vocabulary), you can add the frontmatter override (or of course disable it globally):
+
+```md
+---
+cards-context: false
+---
+
+# Context 1
+
+## Context 2
+
+### Question #card
+Answer
+```
+```
+Question
+---
+Answer
+```
+
+# Default & Path-based Decks
+
+The deck in which a flashcard is added or moved is (by default) determined by the vault path it is located in.
+The `/` or `\` in the folder paths are just substituted with `::`.
+
+However, if a not is located in the root of your vault, it get added to the "Default Deck" specified in the plugin settings (which defaults to "Default" lol).
+
+## Path-based Deck
+
+If turned off, the placement of the note is determined by the (default) deck (see next section).
+
+**Scopes**: Global settings & note frontmatter
+
+E.g. this note in the vault path `/wiki/features/Path Based Deck`
+```md
+---
+cards-path-based: false
+---
+
+# Question #card
+Answer
+```
+Would be placed in the Anki  deck `Default`.
+
+## Deck
+
+The Anki deck in which the cards of a Obsidian note are placed into.
+
+**Scopes**: (Global settings, ) note frontmatter & heading context
+
+Takes precedence over the `cards-paths-based` on frontmatter level:
+
+```md
+---
+cards-path-based: false
+cards-deck: wiki::features::deck
+---
+
+# Question #card
+Answer
+```
+
+This card would be inserted in the `wiki::features::deck` Anki deck path. Take note that the casing doesn't have to match the on in Anki.
+
+> [!tip]
+> The heading context scope has allows for relative deck manipulation, just like paths in the filesystem of a UNIX computer:
+>
+> - `<<` = one deck up (just like `..`)
+> - `::` = the deck separator (just like `/` or `\`), except when it is the first two symbols - then it's semantic is `./`
+
+```md
+---
+cards-deck: wiki::features::deck
+---
+
+# Question #card
+Answer
+
+# Question related to Features #card
+%% { deck: << } %%
+Answer
+```
+
+The second card is inserted in the `wiki::features` Anki deck, the first one as to be expected in the `wiki::features::deck` deck
+
+```md
+---
+cards-deck: wiki::features::deck
+---
+
+# Question #card
+%% { deck: ::test } %%
+Answer
+```
+
+This card would be included in the `wiki::features::deck::test` Anki deck.
+
+This also works on path based deck names, it will warn you about this though since paths can change accidentally:
+
+```md
+---
+cards-path-based: true # or of course in the global plugin settings
+---
+
+# Question #card
+%% { deck: ::test } %%
+Answer
+```
