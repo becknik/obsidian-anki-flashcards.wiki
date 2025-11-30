@@ -33,16 +33,16 @@ $\exists T:(t_{ij}\in M_n(K)),$ let there be: $$v_j'=\sum^n_{i=1}t_{ij}v_i$$
 
 # Processing Settings
 
-Generally, there are three scopes for settings. Not all of the settings are valid in all of those scopes:
+Generally, there are four scopes for settings: 
 
-1. Plugin settings
-2. Note frontmatter
+1. Global plugin settings
+2. Note frontmatter settings
 3. Heading context
+4. Inline cards
 
-Frontmatter-scoped settings can be added to the note's frontmatter section to take effect for it.
+Frontmatter-scoped settings can be added to the note's frontmatter section to take effect for all cards generated from the note, if not overwritten locally.
 
-The heading-scoped settings can be added right below a heading, are written in the same `yaml` syntax as the Obsidian frontmatters and must be inside a Obsidian comment block.
-You can inspect this syntax by switching Obsidian to the "Source mode" in the status bar.
+The heading-scoped settings can be added right below a heading, are parsed in the same `yaml` syntax as the Obsidian frontmatters and must be inside a Obsidian comment block (`%% <- here -> %%`).
 
 A valid heading context in an Obsidian comment block might e.g. be:
 
@@ -59,6 +59,8 @@ It is also possible to write the keys inline with the yaml object syntax so that
 # Heading #card
 %% { deck: My::Custom::Deck, context: false } %%
 ```
+
+The inline-scoped settings follow the same syntax as the heading context ones.
 
 ## Include Heading Context
 
@@ -147,7 +149,7 @@ Answer
 This card would be inserted in the `wiki::features::deck` Anki deck path. Take note that the casing doesn't have to match the on in Anki.
 
 > [!tip]
-> The heading context scope has allows for relative deck manipulation, just like paths in the filesystem of a UNIX computer:
+> This setting in context scope allows for relative deck manipulation, just like paths in the filesystem of a UNIX computer:
 >
 > - `<<` = one deck up (just like `..`)
 > - `::` = the deck separator (just like `/` or `\`), except when it is the first two symbols - then it's semantic is `./`
@@ -183,7 +185,7 @@ This also works on path based deck names, it will warn you about this though sin
 
 ```md
 ---
-cards-path-based: true # or of course in the global plugin settings
+cards-path-based: true # or in the global plugin settings
 ---
 
 # Question #card
@@ -217,8 +219,7 @@ Might be convenient in cases like this:
 
 ```md
 ---
-cards-context: false
-cards-apply-context-tags: true
+cards-context: "tags" # excludes "headings"
 tags:
   - japanese
   - vocab
